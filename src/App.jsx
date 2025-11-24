@@ -11,6 +11,7 @@ import Onboarding from "./pages/Onboarding";
 import Home from "./pages/Home";
 import Details from "./pages/Details";
 import Profile from "./pages/profile";
+import Admin from "./pages/admin";
 
 async function rootLoader() {
   const hasSeen = localStorage.getItem("visited");
@@ -33,7 +34,8 @@ export default function App() {
     },
     { path: "/details/:petId", element: <Details />, loader: petDetailLoader },
     { path: "/onboarding", element: <Onboarding /> },
-    { path: `/profile`, element: <Profile />, loader: userLoader}
+    { path: "/profile", element: <Profile />, loader: userLoader},
+    {path: "/admin", element: <Admin />}
   ]);
 
   return (

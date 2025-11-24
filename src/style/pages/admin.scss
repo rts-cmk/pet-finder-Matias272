@@ -1,0 +1,29 @@
+@use '../variables.scss' as*;
+
+// ----- Add pet to API -----
+.addPet {
+    display: flex;
+    justify-content: center;
+}
+.addPet__form {
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    width: 100%;
+    div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        
+    }
+    input, div input, div textarea {
+        max-width: 250px;
+        width: 100%;
+        resize: none;
+        padding: 10px 7px;
+    }
+    
+}
