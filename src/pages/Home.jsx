@@ -19,11 +19,17 @@ export default function Home() {
           );
         })}
       </ul>
-      <ul className="pet__ul">
-        {petsData.map((pet) => {
-          return <PetCard pet={pet} />
-        })}
-      </ul>
+      <div className="pets">
+        <ul className="pet__ul">
+          {petsData.map((pet) => {
+            return (
+              <li>
+                <PetCard heart={true} pet={pet} />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
       <NavBar />
     </div>
   );

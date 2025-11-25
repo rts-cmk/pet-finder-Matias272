@@ -34,6 +34,16 @@
       "location": "Philadelphia",
       "short_description": "Taking care of a pet is my favorite, it helps me to ease my mind",
       "long_description": "The dog (Canis familiaris when considered a distinct species or Canis lupus familiaris when considered a subspecies of the wolf) is a domesticated carnivore of the family Canidae, known for its loyalty, intelligence, and long-standing companionship with humans across various cultures and environments."
+    },
+    {
+      "type": "dog",
+      "image": "https://www.trainpetdog.com/wp-content/themes/mytheme/images/about-page-images/Border-Collie-origin.png",
+      "breed": "border collie",
+      "gender": "male",
+      "location": "Jerusalem",
+      "short_description": "A border collie dog",
+      "long_description": "A border collie dog A border collie dog A border collie dog A border collie dog A border collie dog ",
+      "id": 4
     }
   ]
 }

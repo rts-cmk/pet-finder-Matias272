@@ -35,7 +35,7 @@ export default function App() {
     { path: "/details/:petId", element: <Details />, loader: petDetailLoader },
     { path: "/onboarding", element: <Onboarding /> },
     { path: "/profile", element: <Profile />, loader: userLoader},
-    {path: "/admin", element: <Admin />}
+    {path: "/admin", element: <Admin />, loader: petsLoader}
   ]);
 
   return (

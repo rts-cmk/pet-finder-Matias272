@@ -1,29 +1,58 @@
-@use '../variables.scss' as*;
+@use "../variables.scss" as *;
 
 // ----- Add pet to API -----
-.addPet {
-    display: flex;
-    justify-content: center;
+.admin {
+  position: relative;
+}
+.admin__title {
+  padding: 15px;
+  text-align: center;
+}
+// PetCard
+.pet__card.admin {
+  border-radius: 25px 25px 0 0;
+}
+.admin__petCard {
+  .admin__pet__btn {
+    
+    border-radius: 0 0 20px 20px;
+    cursor: pointer;
+    padding: 15px;
+    background-color: gray;
+    width: 50%;
+  }
+  .admin__pet__btn.edit {
+    background-color: rgb(91, 200, 255);
+  }
+  .admin__pet__btn.delete {
+    background-color: rgb(255, 64, 64);
+  }
 }
 .addPet__form {
-    padding: 10px 15px;
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 600px;
+  width: 100%;
+  div {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     gap: 15px;
-    max-width: 600px;
+  }
+  input,
+  div input,
+  div textarea {
+    max-width: 250px;
     width: 100%;
-    div {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        
-    }
-    input, div input, div textarea {
-        max-width: 250px;
-        width: 100%;
-        resize: none;
-        padding: 10px 7px;
-    }
-    
+    resize: none;
+    padding: 10px 7px;
+  }
+}
+.home_btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 5px;
 }

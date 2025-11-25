@@ -1,11 +1,13 @@
 import { Link } from "react-router";
 import Buttons from "./Buttons";
-export default function PetCard({ pet }) {
+export default function PetCard({ pet, heart, className}) {
   return (
-    <li>
+    
       <Link key={pet.id} to={`/details/${pet.id}`}>
-        <figure className="pet__card">
-          <img src={pet.image} alt={pet.breed} />
+        <figure className={`pet__card ${className}`}>
+          <div className="pet__card__img">
+            <img src={pet.image} alt={pet.breed} />
+          </div>
           <figcaption className="pet__card__text">
             <h3>{pet.breed}</h3>
             <p className="pet__card__location">
@@ -28,6 +30,7 @@ export default function PetCard({ pet }) {
             </p>
             <p>{pet.short_description}</p>
           </figcaption>
+          {heart &&
           <Buttons
             src={
               <svg
@@ -47,8 +50,10 @@ export default function PetCard({ pet }) {
             }
             on
           />
+
+          }
         </figure>
       </Link>
-    </li>
+
   );
 }

@@ -23,13 +23,16 @@
 
 }
 // Pets
-.pet__ul {
+.pets {
+  display: flex;
+  justify-content: center;
   margin: 10px 15px;
+}
+.pet__ul {
+  margin: 10px auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+  gap: 35px;
   margin-bottom: 120px;
 }
 
