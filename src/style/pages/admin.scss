@@ -14,7 +14,7 @@
 }
 .admin__petCard {
   .admin__pet__btn {
-    
+    color: white;
     border-radius: 0 0 20px 20px;
     cursor: pointer;
     padding: 15px;
@@ -22,10 +22,10 @@
     width: 50%;
   }
   .admin__pet__btn.edit {
-    background-color: rgb(91, 200, 255);
+    background-color: rgb(38, 127, 171);
   }
   .admin__pet__btn.delete {
-    background-color: rgb(255, 64, 64);
+    background-color: rgb(73, 14, 151);
   }
 }
 .addPet__form {

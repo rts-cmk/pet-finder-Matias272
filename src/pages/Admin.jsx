@@ -8,6 +8,7 @@ export default function AdminPage() {
   const initialPetsData = useLoaderData();
   const [petsData, setPetsData] = useState(initialPetsData);
   const [editingId, setEditingId] = useState(null);
+  const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
     type: "",
     image: "",
@@ -58,6 +59,7 @@ export default function AdminPage() {
       setPetsData([...petsData, newPet]);
     }
 
+    setShowModal(false);
     setFormData({
       type: "",
       image: "",
@@ -89,10 +91,12 @@ export default function AdminPage() {
       short_description: pet.short_description,
       long_description: pet.long_description,
     });
+    setShowModal(true);
   }
 
   function handleCancel() {
     setEditingId(null);
+    setShowModal(false);
     setFormData({
       type: "",
       image: "",
@@ -107,6 +111,24 @@ export default function AdminPage() {
   return (
     <div className="admin">
       <h2 className="admin__title">Admin Panel</h2>
+      <button 
+        className="admin__add__btn"
+        onClick={() => {
+          setShowModal(true);
+          setEditingId(null);
+          setFormData({
+            type: "",
+            image: "",
+            breed: "",
+            gender: "",
+            location: "",
+            short_description: "",
+            long_description: "",
+          });
+        }}
+      >
+        + Add New Pet
+      </button>
       <div className="pets">
         <ul className="pet__ul">
           {petsData.map((pet) => {
@@ -132,75 +154,82 @@ export default function AdminPage() {
           })}
         </ul>
       </div>
-      <form className="addPet__form" onSubmit={handleSubmit}>
-        <h3>{editingId ? "Edit Pet" : "Add New Pet"}</h3>
-        <div>
-          <input
-            name="breed"
-            placeholder="Breed"
-            value={formData.breed}
-            onChange={handleChange}
-            required
-          />
-          <input
-            name="type"
-            placeholder="Type"
-            value={formData.type}
-            onChange={handleChange}
-            required
-          />
+
+      {showModal && (
+        <div className="modal__overlay" onClick={handleCancel}>
+          <div className="modal__content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal__close" onClick={handleCancel}>×</button>
+            <form className="addPet__form" onSubmit={handleSubmit}>
+              <h3>{editingId ? "Edit Pet" : "Add New Pet"}</h3>
+              <div>
+                <input
+                  name="breed"
+                  placeholder="Breed"
+                  value={formData.breed}
+                  onChange={handleChange}
+                  required
+                />
+                <input
+                  name="type"
+                  placeholder="Type"
+                  value={formData.type}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div>
+                <input
+                  name="gender"
+                  placeholder="Gender"
+                  value={formData.gender}
+                  onChange={handleChange}
+                  required
+                />
+                <input
+                  name="location"
+                  placeholder="location"
+                  value={formData.location}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div>
+                <textarea
+                  name="short_description"
+                  placeholder="Short description"
+                  value={formData.short_description}
+                  onChange={handleChange}
+                  required
+                />
+                <textarea
+                  name="long_description"
+                  placeholder="Long descrption"
+                  value={formData.long_description}
+                  onChange={handleChange}
+                />
+              </div>
+              <input
+                name="image"
+                placeholder="Billede-URL"
+                value={formData.image}
+                onChange={handleChange}
+                required
+              />
+              <div className="form__buttons">
+                <ButtonVegetta text={editingId ? "Update Pet" : "Add to API"} type={"submit"} />
+                <button 
+                  type="button" 
+                  onClick={handleCancel}
+                  className="admin__pet__btn cancel"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-        <div>
-          <input
-            name="gender"
-            placeholder="Gender"
-            value={formData.gender}
-            onChange={handleChange}
-            required
-          />
-          <input
-            name="location"
-            placeholder="location"
-            value={formData.location}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <textarea
-            name="short_description"
-            placeholder="Short description"
-            value={formData.short_description}
-            onChange={handleChange}
-            required
-          />
-          <textarea
-            name="long_description"
-            placeholder="Long descrption"
-            value={formData.long_description}
-            onChange={handleChange}
-          />
-        </div>
-        <input
-          name="image"
-          placeholder="Billede-URL"
-          value={formData.image}
-          onChange={handleChange}
-          required
-        />
-        <div className="form__buttons">
-          <ButtonVegetta text={editingId ? "Update Pet" : "Add to API"} type={"submit"} />
-          {editingId && (
-            <button 
-              type="button" 
-              onClick={handleCancel}
-              className="admin__pet__btn cancel"
-            >
-              Cancel
-            </button>
-          )}
-        </div>
-      </form>
+      )}
+
       <Link to={"/"}>
         <Buttons
           className={"home_btn"}
