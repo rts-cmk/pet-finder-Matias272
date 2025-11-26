@@ -30,7 +30,6 @@ export default function AdminPage() {
     e.preventDefault();
 
     if (editingId) {
-      // Update existing pet
       await fetch(`http://localhost:3000/pets/${editingId}`, {
         method: "PUT",
         headers: {
@@ -46,7 +45,6 @@ export default function AdminPage() {
       );
       setEditingId(null);
     } else {
-      // Create new pet
       const response = await fetch("http://localhost:3000/pets", {
         method: "POST",
         headers: {
@@ -72,12 +70,11 @@ export default function AdminPage() {
   }
 
   async function handleDelete(petId) {
-    if (confirm("Are you sure you want to delete this pet?")) {
       await fetch(`http://localhost:3000/pets/${petId}`, {
         method: "DELETE",
       });
       setPetsData(petsData.filter((pet) => pet.id !== petId));
-    }
+    
   }
 
   function handleEdit(pet) {
@@ -111,7 +108,33 @@ export default function AdminPage() {
   return (
     <div className="admin">
       <h2 className="admin__title">Admin Panel</h2>
-      <button 
+      <div className="pets">
+        <ul className="pet__ul">
+          {petsData.map((pet) => {
+            return (
+              <div className="admin__petCard" key={pet.id}>
+                <li>
+                  <PetCard className={"admin"} pet={pet} />
+                </li>
+                <button
+                  className="admin__pet__btn edit"
+                  onClick={() => handleEdit(pet)}
+                >
+                  Edit Pet
+                </button>
+                <button
+                  className="admin__pet__btn delete"
+                  onClick={() => handleDelete(pet.id)}
+                >
+                  Delete
+                </button>
+              </div>
+            );
+          })}
+        </ul>
+      </div>
+
+      <button
         className="admin__add__btn"
         onClick={() => {
           setShowModal(true);
@@ -129,36 +152,12 @@ export default function AdminPage() {
       >
         + Add New Pet
       </button>
-      <div className="pets">
-        <ul className="pet__ul">
-          {petsData.map((pet) => {
-            return (
-              <div className="admin__petCard" key={pet.id}>
-                <li>
-                  <PetCard className={"admin"} pet={pet} />
-                </li>
-                <button 
-                  className="admin__pet__btn edit"
-                  onClick={() => handleEdit(pet)}
-                >
-                  Edit Pet
-                </button>
-                <button 
-                  className="admin__pet__btn delete"
-                  onClick={() => handleDelete(pet.id)}
-                >
-                  Delete
-                </button>
-              </div>
-            );
-          })}
-        </ul>
-      </div>
-
       {showModal && (
         <div className="modal__overlay" onClick={handleCancel}>
           <div className="modal__content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal__close" onClick={handleCancel}>×</button>
+            <button className="modal__close" onClick={handleCancel}>
+              x
+            </button>
             <form className="addPet__form" onSubmit={handleSubmit}>
               <h3>{editingId ? "Edit Pet" : "Add New Pet"}</h3>
               <div>
@@ -216,9 +215,11 @@ export default function AdminPage() {
                 required
               />
               <div className="form__buttons">
-                <ButtonVegetta text={editingId ? "Update Pet" : "Add to API"} type={"submit"} />
-                <button 
-                  type="button" 
+                <button type="submit">
+                  {editingId ? "Update Pet" : "Add "}
+                </button>
+                <button
+                  type="button"
                   onClick={handleCancel}
                   className="admin__pet__btn cancel"
                 >
@@ -229,13 +230,6 @@ export default function AdminPage() {
           </div>
         </div>
       )}
-
-      <Link to={"/"}>
-        <Buttons
-          className={"home_btn"}
-          src={<img src="/src/assets/img/icons/home.svg" alt="home" />}
-        />
-      </Link>
     </div>
   );
 }
