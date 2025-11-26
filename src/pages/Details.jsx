@@ -1,10 +1,10 @@
-import { useLoaderData, Link } from "react-router";
+import { useLoaderData, Link, useNavigate } from "react-router";
 import Buttons from "../components/Buttons";
 import ButtonVegetta from "../components/ButtonVegetta";
 
 export default function Details() {
   const petDetails = useLoaderData();
-
+  const navigate = useNavigate();
   return (
     <div className="detailspage__wrapper">
       <section className="details__top">
@@ -51,9 +51,7 @@ export default function Details() {
         </ul>
         <p className="details__des">{petDetails.long_description}</p>
         <div className="details__backbtn">
-          <Link to={"/"}>
-            <ButtonVegetta text={"Back"} />
-          </Link>
+          <ButtonVegetta text={"Back"} />
         </div>
       </section>
     </div>

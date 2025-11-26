@@ -1,6 +1,6 @@
-export default function Buttons({src}) {
+export default function Buttons({src, className}) {
   return (
-    <button className="buttons">
+    <button className={`buttons ${className}`}>
       {src}
     </button>
   );
