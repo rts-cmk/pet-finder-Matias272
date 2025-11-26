@@ -1,0 +1,38 @@
+@use "../variables.scss" as *;
+// ----- Homepage -----
+.homepage__wrapper {
+  background-color: white;
+}
+// Categories
+.categories__ul {
+  max-width: 600px;
+  display: flex;
+  margin: 0 auto;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 15px;
+}
+.category {
+  font-weight: bold;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 15px;
+  text-transform: capitalize;
+  color: $light-vegetta-color;
+  box-shadow: $box-shadow;
+
+}
+// Pets
+.pets {
+  display: flex;
+  justify-content: center;
+  margin: 10px 15px;
+}
+.pet__ul {
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-bottom: 120px;
+}
+
